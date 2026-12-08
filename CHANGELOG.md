@@ -2,6 +2,11 @@
 
 ## v1.1.0
 
+### Added
+
+- `--format plain|json|yaml` flag for `cobbler list` and all `<item> list` commands. `plain` is the default and keeps
+  the existing output.
+
 ### Fixed
 
 - `cobbler list` now also lists distro groups, profile groups, system groups, templates and interfaces (grouped by

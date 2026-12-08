@@ -327,10 +327,10 @@ func NewTemplateListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "templates", names)
-			return nil
+			return listItems(cmd, "templates", names)
 		},
 	}
+	addFormatFlag(cmd)
 	return cmd
 }
 

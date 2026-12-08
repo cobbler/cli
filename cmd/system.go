@@ -785,10 +785,10 @@ func NewSystemListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "systems", systemNames)
-			return nil
+			return listItems(cmd, "systems", systemNames)
 		},
 	}
+	addFormatFlag(systemListCmd)
 	return systemListCmd
 }
 

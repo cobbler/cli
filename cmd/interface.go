@@ -437,14 +437,22 @@ func NewInterfaceListCommand() *cobra.Command {
 			if err := generateCobblerClient(); err != nil {
 				return err
 			}
+			format, err := getListFormat(cmd)
+			if err != nil {
+				return err
+			}
 			grouped, err := interfaceNamesBySystem()
 			if err != nil {
 				return err
+			}
+			if format != formatPlain {
+				return writeStructured(cmd, format, grouped)
 			}
 			listInterfaces(cmd, "", grouped)
 			return nil
 		},
 	}
+	addFormatFlag(cmd)
 	return cmd
 }
 

@@ -545,10 +545,10 @@ func NewDistroListCmd() (*cobra.Command, error) {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "distros", distroNames)
-			return nil
+			return listItems(cmd, "distros", distroNames)
 		},
 	}
+	addFormatFlag(distroListCmd)
 	return distroListCmd, nil
 }
 

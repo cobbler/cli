@@ -426,10 +426,10 @@ func NewRepoListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "repos", repoNames)
-			return nil
+			return listItems(cmd, "repos", repoNames)
 		},
 	}
+	addFormatFlag(repoListCmd)
 	return repoListCmd
 }
 

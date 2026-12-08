@@ -238,10 +238,10 @@ func newDistroGroupListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "distro_groups", names)
-			return nil
+			return listItems(cmd, "distro_groups", names)
 		},
 	}
+	addFormatFlag(cmd)
 	return cmd
 }
 

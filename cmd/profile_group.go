@@ -238,10 +238,10 @@ func newProfileGroupListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "profile_groups", names)
-			return nil
+			return listItems(cmd, "profile_groups", names)
 		},
 	}
+	addFormatFlag(cmd)
 	return cmd
 }
 

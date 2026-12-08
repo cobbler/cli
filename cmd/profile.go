@@ -739,10 +739,10 @@ func NewProfileListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "profiles", profileNames)
-			return nil
+			return listItems(cmd, "profiles", profileNames)
 		},
 	}
+	addFormatFlag(profileListCmd)
 	return profileListCmd
 }
 

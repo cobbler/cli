@@ -238,10 +238,10 @@ func newSystemGroupListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "system_groups", names)
-			return nil
+			return listItems(cmd, "system_groups", names)
 		},
 	}
+	addFormatFlag(cmd)
 	return cmd
 }
 

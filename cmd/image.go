@@ -544,10 +544,10 @@ func NewImageListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "images", imageNames)
-			return nil
+			return listItems(cmd, "images", imageNames)
 		},
 	}
+	addFormatFlag(imageListCmd)
 	return imageListCmd
 }
 
