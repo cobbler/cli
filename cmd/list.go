@@ -23,9 +23,12 @@ const (
 // an invalid value fails without contacting the server.
 func addFormatFlag(cmd *cobra.Command) {
 	cmd.Flags().String("format", formatPlain, `the output format, must be one of "plain", "JSON" or "YAML"`)
-	_ = cmd.RegisterFlagCompletionFunc("format", func(*cobra.Command, []string, string) ([]string, cobra.ShellCompDirective) {
-		return []string{formatPlain, formatJSON, formatYAML}, cobra.ShellCompDirectiveNoFileComp
-	})
+	_ = cmd.RegisterFlagCompletionFunc(
+		"format",
+		func(*cobra.Command, []string, string) ([]string, cobra.ShellCompDirective) {
+			return []string{formatPlain, formatJSON, formatYAML}, cobra.ShellCompDirectiveNoFileComp
+		},
+	)
 	cmd.PreRunE = func(cmd *cobra.Command, args []string) error {
 		_, err := getListFormat(cmd)
 		return err
@@ -79,11 +82,12 @@ func NewListCmd() *cobra.Command {
 	listCmd := &cobra.Command{
 		Use:   "list",
 		Short: "List configuration",
-		Long: `Lists all configuration which Cobbler can obtain from the saved data. There are also report subcommands for
-most of the other Cobbler commands (currently: distro, profile, system, repo, image, menu).
-Identical to 'cobbler report'.
-
-The output format can be selected with --format (plain, json or yaml).`,
+		Long: "Lists all configuration which Cobbler can obtain from the saved data. There are also report " +
+			"subcommands for\n" +
+			"most of the other Cobbler commands (currently: distro, profile, system, repo, image, menu).\n" +
+			"Identical to 'cobbler report'.\n" +
+			"\n" +
+			"The output format can be selected with --format (plain, json or yaml).",
 
 		RunE: func(cmd *cobra.Command, args []string) error {
 			format, err := getListFormat(cmd)

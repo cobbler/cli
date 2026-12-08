@@ -38,7 +38,18 @@ func Test_InterfaceAddCmd_SystemName(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "add", "--name", ifaceName, "--system-name", systemName})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"add",
+			"--name",
+			ifaceName,
+			"--system-name",
+			systemName,
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -73,7 +84,18 @@ func Test_InterfaceAddCmd_SystemUID(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "add", "--name", ifaceName, "--system-uid", system.Uid})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"add",
+			"--name",
+			ifaceName,
+			"--system-uid",
+			system.Uid,
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -98,7 +120,9 @@ func Test_InterfaceAddCmd_SystemUID(t *testing.T) {
 func Test_InterfaceAddCmd_NoSystem(t *testing.T) {
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "add", "--name", "eth-interface-add-no-system"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "interface", "add", "--name", "eth-interface-add-no-system"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -133,7 +157,18 @@ func Test_InterfaceEditCmd(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "edit", "--name", ifaceName, "--mac-address", "aa:bb:cc:dd:ee:ff"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"edit",
+			"--name",
+			ifaceName,
+			"--mac-address",
+			"aa:bb:cc:dd:ee:ff",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -173,7 +208,18 @@ func Test_InterfaceEditCmd_UID(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "edit", "--uid", created.Uid, "--mac-address", "aa:bb:cc:dd:ee:00"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"edit",
+			"--uid",
+			created.Uid,
+			"--mac-address",
+			"aa:bb:cc:dd:ee:00",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -229,7 +275,18 @@ func Test_InterfaceEditCmd_UIDDisambiguatesAmbiguousName(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "edit", "--uid", created2.Uid, "--dhcp-tag", "updated-via-uid"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"edit",
+			"--uid",
+			created2.Uid,
+			"--dhcp-tag",
+			"updated-via-uid",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -353,10 +410,22 @@ func Test_InterfaceEditCmd_AllTypes(t *testing.T) {
 	_, err = Client.CreateNetworkInterface(system.Uid, iface)
 	cobbler.FailOnError(t, err)
 
-	for _, ifaceType := range []string{"na", "infiniband", "bridge", "bridge_slave", "bond_slave", "bonded_bridge_slave"} {
+	ifaceTypes := []string{"na", "infiniband", "bridge", "bridge_slave", "bond_slave", "bonded_bridge_slave"}
+	for _, ifaceType := range ifaceTypes {
 		cobra.OnInitialize(initConfig, setupLogger)
 		rootCmd := NewRootCmd()
-		rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "edit", "--name", ifaceName, "--interface-type", ifaceType})
+		rootCmd.SetArgs(
+			[]string{
+				"--config",
+				"../testing/.cobbler.yaml",
+				"interface",
+				"edit",
+				"--name",
+				ifaceName,
+				"--interface-type",
+				ifaceType,
+			},
+		)
 		stdout := bytes.NewBufferString("")
 		stderr := bytes.NewBufferString("")
 		rootCmd.SetOut(stdout)
@@ -391,7 +460,18 @@ func Test_InterfaceEditCmd_InvalidType(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "edit", "--name", ifaceName, "--interface-type", "bogus"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"edit",
+			"--name",
+			ifaceName,
+			"--interface-type",
+			"bogus",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -427,7 +507,18 @@ func Test_InterfaceCopyCmd(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "copy", "--name", ifaceName, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"copy",
+			"--name",
+			ifaceName,
+			"--newname",
+			newName,
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -492,7 +583,20 @@ func Test_InterfaceCopyCmd_NewNameCollidesAcrossSystems(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "copy", "--name", srcName, "--newname", newName, "--dhcp-tag", "copied-across-collision"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"copy",
+			"--name",
+			srcName,
+			"--newname",
+			newName,
+			"--dhcp-tag",
+			"copied-across-collision",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -504,7 +608,10 @@ func Test_InterfaceCopyCmd_NewNameCollidesAcrossSystems(t *testing.T) {
 	FailOnNonEmptyStream(t, stderr)
 	FailOnNonEmptyStream(t, stdout)
 
-	matches, err := Client.FindNetworkInterface(map[string]interface{}{"name": newName, "system_uid": system1.Uid}, false)
+	matches, err := Client.FindNetworkInterface(
+		map[string]interface{}{"name": newName, "system_uid": system1.Uid},
+		false,
+	)
 	cobbler.FailOnError(t, err)
 	if len(matches) != 1 {
 		t.Fatalf("expected exactly one %q interface on system1 after copy, found %d", newName, len(matches))
@@ -516,7 +623,10 @@ func Test_InterfaceCopyCmd_NewNameCollidesAcrossSystems(t *testing.T) {
 	untouched, err := Client.GetNetworkInterface(preExistingCreated.Uid, false, false)
 	cobbler.FailOnError(t, err)
 	if untouched.DHCPTag != "" {
-		t.Fatalf("expected the pre-existing same-named interface on system2 to be untouched, got dhcp-tag %q", untouched.DHCPTag)
+		t.Fatalf(
+			"expected the pre-existing same-named interface on system2 to be untouched, got dhcp-tag %q",
+			untouched.DHCPTag,
+		)
 	}
 }
 
@@ -540,7 +650,18 @@ func Test_InterfaceRenameCmd(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "rename", "--name", ifaceName, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"rename",
+			"--name",
+			ifaceName,
+			"--newname",
+			newName,
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -820,7 +941,9 @@ func Test_InterfaceReportCmd_SystemName(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "report", "--system-name", systemName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "interface", "report", "--system-name", systemName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -904,7 +1027,18 @@ func Test_InterfaceExportCmd(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "export", "--name", ifaceName, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"export",
+			"--name",
+			ifaceName,
+			"--format",
+			"json",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -945,7 +1079,18 @@ func Test_InterfaceExportCmd_SystemName(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "export", "--system-name", systemName, "--format", "yaml"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"export",
+			"--system-name",
+			systemName,
+			"--format",
+			"yaml",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -1058,7 +1203,10 @@ func Test_InterfaceListCmd_GroupsByRealSystemName(t *testing.T) {
 	expectedHeader := systemName + ":"
 	if !strings.Contains(stdoutString, expectedHeader) {
 		fmt.Println(stdoutString)
-		t.Fatalf("network interface list output missing real system name header %q (pre-fix: blank/placeholder header)", expectedHeader)
+		t.Fatalf(
+			"network interface list output missing real system name header %q (pre-fix: blank/placeholder header)",
+			expectedHeader,
+		)
 	}
 }
 
@@ -1149,7 +1297,18 @@ func Test_InterfaceReportCmd_NameAndSystemNameDisambiguates(t *testing.T) {
 
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "interface", "report", "--name", ifaceName, "--system-name", sys1Name})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"interface",
+			"report",
+			"--name",
+			ifaceName,
+			"--system-name",
+			sys1Name,
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)

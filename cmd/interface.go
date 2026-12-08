@@ -511,7 +511,11 @@ func NewInterfaceReportCommand() *cobra.Command {
 				resolvedUID, err := resolveUID(&Client, "network_interface", name, uid)
 				if err != nil {
 					if errors.Is(err, errItemAmbiguous) {
-						return fmt.Errorf("multiple interfaces named %q exist across different systems; pass --system-name to disambiguate (or --uid)", name)
+						return fmt.Errorf(
+							"multiple interfaces named %q exist across different systems; pass --system-name to "+
+								"disambiguate (or --uid)",
+							name,
+						)
 					}
 					return err
 				}
@@ -545,7 +549,9 @@ func NewInterfaceReportCommand() *cobra.Command {
 		},
 	}
 	cmd.Flags().String("name", "", "the network interface name")
-	cmd.Flags().String("system-name", "", "filter by parent system name; disambiguates --name when the same interface name exists on multiple systems")
+	cmd.Flags().
+		String("system-name", "", "filter by parent system name; disambiguates --name when the same interface "+
+			"name exists on multiple systems")
 	addUIDFlag(cmd, "network interface")
 	return cmd
 }
@@ -633,7 +639,12 @@ func NewInterfaceExportCmd() *cobra.Command {
 	}
 	cmd.Flags().String("name", "", "the network interface name")
 	cmd.Flags().String("system-name", "", "filter by parent system name")
-	cmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	cmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(cmd, "network interface")
 	return cmd
 }

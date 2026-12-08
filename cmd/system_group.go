@@ -346,7 +346,12 @@ func newSystemGroupExportCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().String("name", "", "the system group name")
-	cmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	cmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(cmd, "system group")
 	return cmd
 }

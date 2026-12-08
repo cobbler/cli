@@ -35,8 +35,10 @@ func Test_RepoAddCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "repo", "add", "--name", "test-plain"}},
+			name: "plain",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "repo", "add", "--name", "test-plain"},
+			},
 			want:    "Repo test-plain created",
 			wantErr: false,
 		},
@@ -89,8 +91,19 @@ func Test_RepoCopyCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "repo", "copy", "--name", "repo-to-copy", "--newname", "copied-repo"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"repo",
+					"copy",
+					"--name",
+					"repo-to-copy",
+					"--newname",
+					"copied-repo",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -144,8 +157,19 @@ func Test_RepoEditCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "repo", "edit", "--name", "test-repo-edit", "--comment", "testcomment"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"repo",
+					"edit",
+					"--name",
+					"test-repo-edit",
+					"--comment",
+					"testcomment",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -234,7 +258,10 @@ func Test_UpdateRepoFromFlags_CreaterepoFlags(t *testing.T) {
 		t.Fatal("repo.CreateRepoFlags should not be marked inherited after --createrepo-flags=--verbose")
 	}
 	if repo.CreateRepoFlags.Data != "--verbose" {
-		t.Fatalf("repo.CreateRepoFlags.Data should be \"--verbose\" after --createrepo-flags=--verbose, got %q", repo.CreateRepoFlags.Data)
+		t.Fatalf(
+			"repo.CreateRepoFlags.Data should be \"--verbose\" after --createrepo-flags=--verbose, got %q",
+			repo.CreateRepoFlags.Data,
+		)
 	}
 }
 
@@ -254,7 +281,11 @@ func Test_UpdateRepoFromFlags_Proxy(t *testing.T) {
 		t.Fatal("repo.Proxy should not be marked inherited after --proxy=http://proxy.example.com:3128")
 	}
 	if repo.Proxy.Data != "http://proxy.example.com:3128" {
-		t.Fatalf("repo.Proxy.Data should be \"http://proxy.example.com:3128\" after --proxy=http://proxy.example.com:3128, got %q", repo.Proxy.Data)
+		t.Fatalf(
+			"repo.Proxy.Data should be \"http://proxy.example.com:3128\" after "+
+				"--proxy=http://proxy.example.com:3128, got %q",
+			repo.Proxy.Data,
+		)
 	}
 }
 
@@ -295,7 +326,9 @@ func Test_RepoCopyCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "repo", "copy", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "repo", "copy", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -327,7 +360,9 @@ func Test_RepoEditCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "repo", "edit", "--uid", uid, "--comment", "testcomment-uid"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "repo", "edit", "--uid", uid, "--comment", "testcomment-uid"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -356,8 +391,10 @@ func Test_RepoFindCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "repo", "find", "--name", "test-repo-find"}},
+			name: "plain",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "repo", "find", "--name", "test-repo-find"},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -461,8 +498,17 @@ func Test_RepoRemoveCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "repo", "remove", "--name", "test-repo-remove"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"repo",
+					"remove",
+					"--name",
+					"test-repo-remove",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -537,8 +583,19 @@ func Test_RepoRenameCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "repo", "rename", "--name", "test-repo-rename", "--newname", "test-repo-renamed"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"repo",
+					"rename",
+					"--name",
+					"test-repo-rename",
+					"--newname",
+					"test-repo-renamed",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -598,8 +655,17 @@ func Test_RepoReportCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "repo", "report", "--name", "test-repo-report"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"repo",
+					"report",
+					"--name",
+					"test-repo-report",
+				},
+			},
 			want:    ": test-repo-report",
 			wantErr: false,
 		},
@@ -661,7 +727,9 @@ func Test_RepoRenameCmd_UID(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "repo", "rename", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "repo", "rename", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -767,7 +835,9 @@ func Test_RepoExportCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "repo", "export", "--name", name, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "repo", "export", "--name", name, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -802,7 +872,9 @@ func Test_RepoExportCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "repo", "export", "--uid", uid, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "repo", "export", "--uid", uid, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)

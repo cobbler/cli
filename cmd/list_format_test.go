@@ -112,7 +112,9 @@ func Test_ListCmd_InvalidFormat(t *testing.T) {
 			// Arrange
 			cobra.OnInitialize(initConfig, setupLogger)
 			rootCmd := NewRootCmd()
-			rootCmd.SetArgs(append([]string{"--config", "../testing/.cobbler.yaml"}, append(args, "--format", "xml")...))
+			rootCmd.SetArgs(
+				append([]string{"--config", "../testing/.cobbler.yaml"}, append(args, "--format", "xml")...),
+			)
 			rootCmd.SetOut(bytes.NewBufferString(""))
 			rootCmd.SetErr(bytes.NewBufferString(""))
 

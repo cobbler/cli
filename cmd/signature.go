@@ -72,9 +72,17 @@ func NewSignatureReportCmd() *cobra.Command {
 					}
 
 				}
-				_, _ = fmt.Fprintf(cmd.OutOrStdout(), "\n%d breeds with %d total OS versions loaded\n", len(signatures.Breeds), totalOsVersions)
+				_, _ = fmt.Fprintf(
+					cmd.OutOrStdout(),
+					"\n%d breeds with %d total OS versions loaded\n",
+					len(signatures.Breeds),
+					totalOsVersions,
+				)
 			} else {
-				_, _ = fmt.Fprintln(cmd.OutOrStdout(), "No  breeds found in the signature, a signature update is recommended")
+				_, _ = fmt.Fprintln(
+					cmd.OutOrStdout(),
+					"No  breeds found in the signature, a signature update is recommended",
+				)
 			}
 			return nil
 		},

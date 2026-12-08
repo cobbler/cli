@@ -76,7 +76,9 @@ func Test_DistroGroupAddCmd_Items(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro-group", "add", "--name", name, "--items", member.Uid})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "distro-group", "add", "--name", name, "--items", member.Uid},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -114,7 +116,18 @@ func Test_DistroGroupAddCmd_Parent(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro-group", "add", "--name", childName, "--parent", parent.Uid})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"distro-group",
+			"add",
+			"--name",
+			childName,
+			"--parent",
+			parent.Uid,
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -145,7 +158,18 @@ func Test_DistroGroupEditCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro-group", "edit", "--name", name, "--comment", "testcomment"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"distro-group",
+			"edit",
+			"--name",
+			name,
+			"--comment",
+			"testcomment",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -186,7 +210,18 @@ func Test_DistroGroupEditCmd_Parent(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro-group", "edit", "--name", childName, "--parent", parent.Uid})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"distro-group",
+			"edit",
+			"--name",
+			childName,
+			"--parent",
+			parent.Uid,
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -221,7 +256,18 @@ func Test_DistroGroupEditCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro-group", "edit", "--uid", uid, "--comment", "testcomment-uid"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"distro-group",
+			"edit",
+			"--uid",
+			uid,
+			"--comment",
+			"testcomment-uid",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -257,7 +303,9 @@ func Test_DistroGroupCopyCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro-group", "copy", "--name", name, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "distro-group", "copy", "--name", name, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -287,7 +335,18 @@ func Test_DistroGroupRenameCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro-group", "rename", "--name", name, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"distro-group",
+			"rename",
+			"--name",
+			name,
+			"--newname",
+			newName,
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -529,7 +588,9 @@ func Test_DistroGroupExportCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro-group", "export", "--name", name, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "distro-group", "export", "--name", name, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)

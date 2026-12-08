@@ -564,7 +564,8 @@ func NewProfileCopyCmd() *cobra.Command {
 	addMapFlags(profileCopyCmd, distroMapFlagMetadata)
 	addMapFlags(profileCopyCmd, profileMapFlagMetadata)
 	profileCopyCmd.Flags().String("newname", "", "the new profile name")
-	profileCopyCmd.Flags().Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
+	profileCopyCmd.Flags().
+		Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
 	addUIDFlag(profileCopyCmd, "profile")
 	return profileCopyCmd
 }
@@ -653,7 +654,8 @@ func NewProfileEditCmd() *cobra.Command {
 	addStringSliceFlags(profileEditCmd, profileStringSliceFlagMetadata)
 	addMapFlags(profileEditCmd, distroMapFlagMetadata)
 	addMapFlags(profileEditCmd, profileMapFlagMetadata)
-	profileEditCmd.Flags().Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
+	profileEditCmd.Flags().
+		Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
 	addUIDFlag(profileEditCmd, "profile")
 	return profileEditCmd
 }
@@ -842,7 +844,8 @@ func NewProfileRenameCmd() *cobra.Command {
 	addMapFlags(profileRenameCmd, distroMapFlagMetadata)
 	addMapFlags(profileRenameCmd, profileMapFlagMetadata)
 	profileRenameCmd.Flags().String("newname", "", "the new profile name")
-	profileRenameCmd.Flags().Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
+	profileRenameCmd.Flags().
+		Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
 	addUIDFlag(profileRenameCmd, "profile")
 	return profileRenameCmd
 }
@@ -972,7 +975,12 @@ func NewProfileExportCmd() *cobra.Command {
 		},
 	}
 	profileExportCmd.Flags().String("name", "", "the profile name")
-	profileExportCmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	profileExportCmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(profileExportCmd, "profile")
 	return profileExportCmd
 }

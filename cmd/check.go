@@ -33,7 +33,10 @@ does not change anything on the server; it only lists potential problems for the
 				return nil
 			}
 
-			_, _ = fmt.Fprintln(cmd.OutOrStdout(), "The following are potential configuration items that you may want to fix:")
+			_, _ = fmt.Fprintln(
+				cmd.OutOrStdout(),
+				"The following are potential configuration items that you may want to fix:",
+			)
 			for i, check := range *checks {
 				_, _ = fmt.Fprintf(cmd.OutOrStdout(), "%d : %s\n", i+1, check)
 			}

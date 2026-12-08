@@ -35,8 +35,10 @@ func Test_ImageAddCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "image", "add", "--name", "test-plain"}},
+			name: "plain",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "image", "add", "--name", "test-plain"},
+			},
 			want:    "Image test-plain created",
 			wantErr: false,
 		},
@@ -89,8 +91,19 @@ func Test_ImageCopyCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "image", "copy", "--name", "image-to-copy", "--newname", "copied-image"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"image",
+					"copy",
+					"--name",
+					"image-to-copy",
+					"--newname",
+					"copied-image",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -144,8 +157,19 @@ func Test_ImageEditCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "image", "edit", "--name", "test-image-edit", "--comment", "testcomment"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"image",
+					"edit",
+					"--name",
+					"test-image-edit",
+					"--comment",
+					"testcomment",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -200,8 +224,18 @@ func Test_ImageEditCmd_VirtUEFI(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "image", "edit", "--name", "test-image-edit-virt-uefi", "--virt-uefi=true"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"image",
+					"edit",
+					"--name",
+					"test-image-edit-virt-uefi",
+					"--virt-uefi=true",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -266,7 +300,9 @@ func Test_ImageCopyCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "image", "copy", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "image", "copy", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -298,7 +334,9 @@ func Test_ImageEditCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "image", "edit", "--uid", uid, "--comment", "testcomment-uid"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "image", "edit", "--uid", uid, "--comment", "testcomment-uid"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -327,8 +365,10 @@ func Test_ImageFindCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "image", "find", "--name", "test-image-find"}},
+			name: "plain",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "image", "find", "--name", "test-image-find"},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -432,8 +472,17 @@ func Test_ImageRemoveCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "image", "remove", "--name", "test-image-remove"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"image",
+					"remove",
+					"--name",
+					"test-image-remove",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -508,8 +557,19 @@ func Test_ImageRenameCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "image", "rename", "--name", "test-image-rename", "--newname", "test-image-renamed"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"image",
+					"rename",
+					"--name",
+					"test-image-rename",
+					"--newname",
+					"test-image-renamed",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -569,8 +629,17 @@ func Test_ImageReportCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "image", "report", "--name", "test-image-report"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"image",
+					"report",
+					"--name",
+					"test-image-report",
+				},
+			},
 			want:    ": test-image-report",
 			wantErr: false,
 		},
@@ -632,7 +701,9 @@ func Test_ImageRenameCmd_UID(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "image", "rename", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "image", "rename", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -738,7 +809,9 @@ func Test_ImageExportCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "image", "export", "--name", name, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "image", "export", "--name", name, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -773,7 +846,9 @@ func Test_ImageExportCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "image", "export", "--uid", uid, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "image", "export", "--uid", uid, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -846,7 +921,10 @@ func Test_UpdateImageFromFlags_JSONFlags(t *testing.T) {
 		}
 		nested, ok := image.KernelOptions.Data["nested"].([]interface{})
 		if !ok || len(nested) != 2 {
-			t.Errorf("expected \"nested\" to carry a decoded 2-element list, got %v", image.KernelOptions.Data["nested"])
+			t.Errorf(
+				"expected \"nested\" to carry a decoded 2-element list, got %v",
+				image.KernelOptions.Data["nested"],
+			)
 		}
 	})
 
@@ -866,14 +944,20 @@ func Test_UpdateImageFromFlags_JSONFlags(t *testing.T) {
 		}
 		nested, ok := image.KernelOptionsPost.Data["nested"].([]interface{})
 		if !ok || len(nested) != 2 {
-			t.Errorf("expected \"nested\" to carry a decoded 2-element list, got %v", image.KernelOptionsPost.Data["nested"])
+			t.Errorf(
+				"expected \"nested\" to carry a decoded 2-element list, got %v",
+				image.KernelOptionsPost.Data["nested"],
+			)
 		}
 	})
 
 	t.Run("template-files-json", func(t *testing.T) {
 		cmd := NewImageEditCmd()
 		cobbler.FailOnError(t, cmd.Flags().Set("template-files", "motd=snippets/motd"))
-		cobbler.FailOnError(t, cmd.Flags().Set("template-files-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`))
+		cobbler.FailOnError(
+			t,
+			cmd.Flags().Set("template-files-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`),
+		)
 
 		image := cobbler.NewImage()
 		cobbler.FailOnError(t, updateImageFromFlags(cmd, &image))

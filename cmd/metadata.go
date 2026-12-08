@@ -46,22 +46,29 @@ var distroStringFlagMetadata = map[string]FlagMetadata[string]{
 	"autoinstall-meta-json": {
 		Name:         "autoinstall-meta-json",
 		DefaultValue: "",
-		Usage:        "automatic installation template metadata as a raw JSON object, merged on top of --autoinstall-meta; unlike --autoinstall-meta (flat key=value strings only), this can represent list/nested-object values (e.g. cloud-init's cloud_init_user_data_modules)",
+		Usage: "automatic installation template metadata as a raw JSON object, merged on top of " +
+			"--autoinstall-meta; unlike --autoinstall-meta (flat key=value strings only), this can represent " +
+			"list/nested-object values (e.g. cloud-init's cloud_init_user_data_modules)",
 	},
 	"kernel-options-json": {
 		Name:         "kernel-options-json",
 		DefaultValue: "",
-		Usage:        "kernel options as a raw JSON object, merged on top of --kernel-options; unlike --kernel-options (flat key=value strings only), this can represent list/nested-object values",
+		Usage: "kernel options as a raw JSON object, merged on top of --kernel-options; unlike " +
+			"--kernel-options (flat key=value strings only), this can represent list/nested-object values",
 	},
 	"kernel-options-post-json": {
 		Name:         "kernel-options-post-json",
 		DefaultValue: "",
-		Usage:        "post install kernel options as a raw JSON object, merged on top of --kernel-options-post; unlike --kernel-options-post (flat key=value strings only), this can represent list/nested-object values",
+		Usage: "post install kernel options as a raw JSON object, merged on top of --kernel-options-post; " +
+			"unlike --kernel-options-post (flat key=value strings only), this can represent list/nested-object " +
+			"values",
 	},
 	"template-files-json": {
 		Name:         "template-files-json",
 		DefaultValue: "",
-		Usage:        "template files (file mappings) as a raw JSON object, merged on top of --template-files; useful when a value's characters (e.g. a comma in a path) don't survive the flat key=value flag syntax",
+		Usage: "template files (file mappings) as a raw JSON object, merged on top of --template-files; " +
+			"useful when a value's characters (e.g. a comma in a path) don't survive the flat key=value flag " +
+			"syntax",
 	},
 	"initrd": {
 		Name:         "initrd",
@@ -106,7 +113,8 @@ var distroStringFlagMetadata = map[string]FlagMetadata[string]{
 	"source-tree-path": {
 		Name:         "source-tree-path",
 		DefaultValue: "",
-		Usage:        "the original location of the distro's source tree on disk (for use by the dynamic_httpd manager)",
+		Usage: "the original location of the distro's source tree on disk (for use by the dynamic_httpd " +
+			"manager)",
 	},
 }
 
@@ -154,27 +162,35 @@ var profileStringFlagMetadata = map[string]FlagMetadata[string]{
 	"autoinstall-meta-json": {
 		Name:         "autoinstall-meta-json",
 		DefaultValue: "",
-		Usage:        "automatic installation template metadata as a raw JSON object, merged on top of --autoinstall-meta; unlike --autoinstall-meta (flat key=value strings only), this can represent list/nested-object values (e.g. cloud-init's cloud_init_user_data_modules)",
+		Usage: "automatic installation template metadata as a raw JSON object, merged on top of " +
+			"--autoinstall-meta; unlike --autoinstall-meta (flat key=value strings only), this can represent " +
+			"list/nested-object values (e.g. cloud-init's cloud_init_user_data_modules)",
 	},
 	"kernel-options-json": {
 		Name:         "kernel-options-json",
 		DefaultValue: "",
-		Usage:        "kernel options as a raw JSON object, merged on top of --kernel-options; unlike --kernel-options (flat key=value strings only), this can represent list/nested-object values",
+		Usage: "kernel options as a raw JSON object, merged on top of --kernel-options; unlike " +
+			"--kernel-options (flat key=value strings only), this can represent list/nested-object values",
 	},
 	"kernel-options-post-json": {
 		Name:         "kernel-options-post-json",
 		DefaultValue: "",
-		Usage:        "post install kernel options as a raw JSON object, merged on top of --kernel-options-post; unlike --kernel-options-post (flat key=value strings only), this can represent list/nested-object values",
+		Usage: "post install kernel options as a raw JSON object, merged on top of --kernel-options-post; " +
+			"unlike --kernel-options-post (flat key=value strings only), this can represent list/nested-object " +
+			"values",
 	},
 	"template-files-json": {
 		Name:         "template-files-json",
 		DefaultValue: "",
-		Usage:        "template files (file mappings) as a raw JSON object, merged on top of --template-files; useful when a value's characters (e.g. a comma in a path) don't survive the flat key=value flag syntax",
+		Usage: "template files (file mappings) as a raw JSON object, merged on top of --template-files; " +
+			"useful when a value's characters (e.g. a comma in a path) don't survive the flat key=value flag " +
+			"syntax",
 	},
 	"distro": {
 		Name:         "distro",
 		DefaultValue: "",
-		Usage:        "the UID of a previously defined Cobbler distribution (see 'distro report'). This value is required",
+		Usage: "the UID of a previously defined Cobbler distribution (see 'distro report'). This value is " +
+			"required",
 	},
 	"redhat-management-key": {
 		Name:         "redhat-management-key",
@@ -229,7 +245,8 @@ var profileStringFlagMetadata = map[string]FlagMetadata[string]{
 	"virt-disk-driver": {
 		Name:         "virt-disk-driver",
 		DefaultValue: "",
-		Usage:        "the on-disk format for the virtualization disk. Valid options: <<inherit>>,raw,qcow2,qed,vdi,vdmk",
+		Usage: "the on-disk format for the virtualization disk. Valid options: " +
+			"<<inherit>>,raw,qcow2,qed,vdi,vdmk",
 	},
 	"virt-path": {
 		Name:         "virt-path",
@@ -239,7 +256,8 @@ var profileStringFlagMetadata = map[string]FlagMetadata[string]{
 	"virt-type": {
 		Name:         "virt-type",
 		DefaultValue: "",
-		Usage:        "virtualization technology to use. Valid options: <<inherit>>,qemu,kvm,xenpv,xenfv,vmware,vmwarew,openvz,auto)",
+		Usage: "virtualization technology to use. Valid options: " +
+			"<<inherit>>,qemu,kvm,xenpv,xenfv,vmware,vmwarew,openvz,auto)",
 	},
 }
 
@@ -321,22 +339,29 @@ var systemStringFlagMetadata = map[string]FlagMetadata[string]{
 	"autoinstall-meta-json": {
 		Name:         "autoinstall-meta-json",
 		DefaultValue: "",
-		Usage:        "automatic installation template metadata as a raw JSON object, merged on top of --autoinstall-meta; unlike --autoinstall-meta (flat key=value strings only), this can represent list/nested-object values (e.g. cloud-init's cloud_init_user_data_modules)",
+		Usage: "automatic installation template metadata as a raw JSON object, merged on top of " +
+			"--autoinstall-meta; unlike --autoinstall-meta (flat key=value strings only), this can represent " +
+			"list/nested-object values (e.g. cloud-init's cloud_init_user_data_modules)",
 	},
 	"kernel-options-json": {
 		Name:         "kernel-options-json",
 		DefaultValue: "",
-		Usage:        "kernel options as a raw JSON object, merged on top of --kernel-options; unlike --kernel-options (flat key=value strings only), this can represent list/nested-object values",
+		Usage: "kernel options as a raw JSON object, merged on top of --kernel-options; unlike " +
+			"--kernel-options (flat key=value strings only), this can represent list/nested-object values",
 	},
 	"kernel-options-post-json": {
 		Name:         "kernel-options-post-json",
 		DefaultValue: "",
-		Usage:        "post install kernel options as a raw JSON object, merged on top of --kernel-options-post; unlike --kernel-options-post (flat key=value strings only), this can represent list/nested-object values",
+		Usage: "post install kernel options as a raw JSON object, merged on top of --kernel-options-post; " +
+			"unlike --kernel-options-post (flat key=value strings only), this can represent list/nested-object " +
+			"values",
 	},
 	"template-files-json": {
 		Name:         "template-files-json",
 		DefaultValue: "",
-		Usage:        "template files (file mappings) as a raw JSON object, merged on top of --template-files; useful when a value's characters (e.g. a comma in a path) don't survive the flat key=value flag syntax",
+		Usage: "template files (file mappings) as a raw JSON object, merged on top of --template-files; " +
+			"useful when a value's characters (e.g. a comma in a path) don't survive the flat key=value flag " +
+			"syntax",
 	},
 	"redhat-management-key": {
 		Name:         "redhat-management-key",
@@ -381,7 +406,8 @@ var systemStringFlagMetadata = map[string]FlagMetadata[string]{
 	"virt-disk-driver": {
 		Name:         "virt-disk-driver",
 		DefaultValue: "",
-		Usage:        "the on-disk format for the virtualization disk. Valid options: <<inherit>>,raw,qcow2,qed,vdi,vdmk",
+		Usage: "the on-disk format for the virtualization disk. Valid options: " +
+			"<<inherit>>,raw,qcow2,qed,vdi,vdmk",
 	},
 	"virt-path": {
 		Name:         "virt-path",
@@ -391,7 +417,8 @@ var systemStringFlagMetadata = map[string]FlagMetadata[string]{
 	"virt-type": {
 		Name:         "virt-type",
 		DefaultValue: "",
-		Usage:        "virtualization technology to use. Valid options: <<inherit>>,qemu,kvm,xenpv,xenfv,vmware,vmwarew,openvz,auto)",
+		Usage: "virtualization technology to use. Valid options: " +
+			"<<inherit>>,qemu,kvm,xenpv,xenfv,vmware,vmwarew,openvz,auto)",
 	},
 	"gateway": {
 		Name:         "gateway",
@@ -710,22 +737,29 @@ var imageStringFlagMetadata = map[string]FlagMetadata[string]{
 	"autoinstall-meta-json": {
 		Name:         "autoinstall-meta-json",
 		DefaultValue: "",
-		Usage:        "automatic installation template metadata as a raw JSON object, merged on top of --autoinstall-meta; unlike --autoinstall-meta (flat key=value strings only), this can represent list/nested-object values (e.g. cloud-init's cloud_init_user_data_modules)",
+		Usage: "automatic installation template metadata as a raw JSON object, merged on top of " +
+			"--autoinstall-meta; unlike --autoinstall-meta (flat key=value strings only), this can represent " +
+			"list/nested-object values (e.g. cloud-init's cloud_init_user_data_modules)",
 	},
 	"kernel-options-json": {
 		Name:         "kernel-options-json",
 		DefaultValue: "",
-		Usage:        "kernel options as a raw JSON object, merged on top of --kernel-options; unlike --kernel-options (flat key=value strings only), this can represent list/nested-object values",
+		Usage: "kernel options as a raw JSON object, merged on top of --kernel-options; unlike " +
+			"--kernel-options (flat key=value strings only), this can represent list/nested-object values",
 	},
 	"kernel-options-post-json": {
 		Name:         "kernel-options-post-json",
 		DefaultValue: "",
-		Usage:        "post install kernel options as a raw JSON object, merged on top of --kernel-options-post; unlike --kernel-options-post (flat key=value strings only), this can represent list/nested-object values",
+		Usage: "post install kernel options as a raw JSON object, merged on top of --kernel-options-post; " +
+			"unlike --kernel-options-post (flat key=value strings only), this can represent list/nested-object " +
+			"values",
 	},
 	"template-files-json": {
 		Name:         "template-files-json",
 		DefaultValue: "",
-		Usage:        "template files (file mappings) as a raw JSON object, merged on top of --template-files; useful when a value's characters (e.g. a comma in a path) don't survive the flat key=value flag syntax",
+		Usage: "template files (file mappings) as a raw JSON object, merged on top of --template-files; " +
+			"useful when a value's characters (e.g. a comma in a path) don't survive the flat key=value flag " +
+			"syntax",
 	},
 	"breed": {
 		Name:         "breed",
@@ -765,7 +799,8 @@ var imageStringFlagMetadata = map[string]FlagMetadata[string]{
 	"virt-disk-driver": {
 		Name:         "virt-disk-driver",
 		DefaultValue: "<<inherit>>",
-		Usage:        "the on-disk format for the virtualization disk. Valid options: <<inherit>>,raw,qcow2,qed,vdi,vdmk",
+		Usage: "the on-disk format for the virtualization disk. Valid options: " +
+			"<<inherit>>,raw,qcow2,qed,vdi,vdmk",
 	},
 	"virt-path": {
 		Name:         "virt-path",
@@ -919,7 +954,8 @@ var repoMapFlagMetadata = map[string]FlagMetadata[map[string]string]{
 	"environment": {
 		Name:         "environment",
 		DefaultValue: map[string]string{},
-		Usage:        "environment variables (use these environment variables during commands (key=value, comma delimited)",
+		Usage: "environment variables (use these environment variables during commands (key=value, comma " +
+			"delimited)",
 	},
 	"yumopts": {
 		Name:         "yumopts",

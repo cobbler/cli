@@ -46,8 +46,10 @@ func Test_SyncCmd(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name:    "systems",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "sync", "--systems", "a.b.c,a.d.c"}},
+			name: "systems",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "sync", "--systems", "a.b.c,a.d.c"},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},

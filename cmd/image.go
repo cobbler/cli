@@ -629,7 +629,8 @@ func NewImageRenameCmd() *cobra.Command {
 	addBoolFlags(imageRenameCmd, imageBoolFlagMetadata)
 	addStringSliceFlags(imageRenameCmd, imageStringSliceFlagMetadata)
 	imageRenameCmd.Flags().String("newname", "", "the new image name")
-	imageRenameCmd.Flags().Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
+	imageRenameCmd.Flags().
+		Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
 	addUIDFlag(imageRenameCmd, "image")
 	return imageRenameCmd
 }
@@ -759,7 +760,12 @@ func NewImageExportCmd() *cobra.Command {
 		},
 	}
 	imageExportCmd.Flags().String("name", "", "the image name")
-	imageExportCmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	imageExportCmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(imageExportCmd, "image")
 	return imageExportCmd
 }

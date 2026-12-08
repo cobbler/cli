@@ -25,7 +25,7 @@ func NewVersionCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			clientVersion, cliVersion, _ := getClientVersion()
+			clientVersion, cliVersion := getClientVersion()
 			_, _ = fmt.Fprintf(cmd.OutOrStdout(), "Cobbler %s\n", version.Version)
 			_, _ = fmt.Fprintf(cmd.OutOrStdout(), "  source: %s, %s\n", version.Gitstamp, version.Gitdate)
 			_, _ = fmt.Fprintf(cmd.OutOrStdout(), "  build time: %s\n", version.Builddate)
@@ -37,7 +37,7 @@ func NewVersionCmd() *cobra.Command {
 	return versionCmd
 }
 
-func getClientVersion() (string, string, error) {
+func getClientVersion() (string, string) {
 	bi, _ := debug.ReadBuildInfo()
 	// The CLI is the main module, which never shows up in bi.Deps (that's only for its
 	// dependencies) - its own version comes from bi.Main instead.
@@ -48,5 +48,5 @@ func getClientVersion() (string, string, error) {
 			clientVersion = dep.Version
 		}
 	}
-	return clientVersion, cliVersion, nil
+	return clientVersion, cliVersion
 }

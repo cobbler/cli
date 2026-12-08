@@ -15,9 +15,10 @@ func NewRepoSyncCmd() *cobra.Command {
 	reposyncCmd := &cobra.Command{
 		Use:   "reposync",
 		Short: "Sync repositories",
-		Long: `Update and sync Cobbler repositories. The repositories have to be added beforehand via 'cobbler repo add'.
-
-See https://cobbler.readthedocs.io/en/latest/cobbler.html#cobbler-reposync for more information.`,
+		Long: "Update and sync Cobbler repositories. The repositories have to be added beforehand via 'cobbler " +
+			"repo add'.\n" +
+			"\n" +
+			"See https://cobbler.readthedocs.io/en/latest/cobbler.html#cobbler-reposync for more information.",
 
 		RunE: func(cmd *cobra.Command, args []string) error {
 			err := generateCobblerClient()

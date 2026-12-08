@@ -37,7 +37,8 @@ func NewRootCmd() *cobra.Command {
 
 	// global flags
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.cobbler.yaml)")
-	rootCmd.PersistentFlags().BoolVar(&verbose, "verbose", false, "Whether or not to print debug messages from the CLI.")
+	rootCmd.PersistentFlags().
+		BoolVar(&verbose, "verbose", false, "Whether or not to print debug messages from the CLI.")
 
 	// Add sub commands
 	rootCmd.AddCommand(NewAclSetupCmd())
@@ -197,7 +198,8 @@ func printStructured(cmd *cobra.Command, dataStruct interface{}) {
 		}
 		// Recurse into whichever of these embedded structs this type has, since different
 		// item types embed different ones (mirroring cobbler's Python abstract item hierarchy).
-		if fieldName == "BaseItemFields" || fieldName == "InheritableItemFields" || fieldName == "BootableItemFields" || fieldName == "Group" {
+		if fieldName == "BaseItemFields" || fieldName == "InheritableItemFields" || fieldName == "BootableItemFields" ||
+			fieldName == "Group" {
 			printStructured(cmd, f.Addr().Interface())
 			continue
 		}

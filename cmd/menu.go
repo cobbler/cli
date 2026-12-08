@@ -488,7 +488,12 @@ func NewMenuExportCmd() *cobra.Command {
 		},
 	}
 	menuExportCmd.Flags().String("name", "", "the menu name")
-	menuExportCmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	menuExportCmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(menuExportCmd, "menu")
 	return menuExportCmd
 }

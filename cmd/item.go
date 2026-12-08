@@ -165,7 +165,12 @@ func resolveUID(client *cobbler.Client, what, name, uid string) (string, error) 
 		}
 		return uidValue, nil
 	default:
-		return "", fmt.Errorf("multiple %s items found with name %q; use --uid to disambiguate: %w", what, name, errItemAmbiguous)
+		return "", fmt.Errorf(
+			"multiple %s items found with name %q; use --uid to disambiguate: %w",
+			what,
+			name,
+			errItemAmbiguous,
+		)
 	}
 }
 

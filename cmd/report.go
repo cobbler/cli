@@ -14,9 +14,10 @@ func NewReportCmd() *cobra.Command {
 	reportCmd := &cobra.Command{
 		Use:   "report",
 		Short: "List configuration in detail",
-		Long: `Lists all configuration which Cobbler can obtain from the saved data. There are also report subcommands for
-most of the other Cobbler commands (currently: distro, profile, system, repo, image, menu).
-Identical to 'cobbler list'`,
+		Long: "Lists all configuration which Cobbler can obtain from the saved data. There are also report " +
+			"subcommands for\n" +
+			"most of the other Cobbler commands (currently: distro, profile, system, repo, image, menu).\n" +
+			"Identical to 'cobbler list'",
 
 		RunE: func(cmd *cobra.Command, args []string) error {
 			err := generateCobblerClient()

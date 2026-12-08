@@ -80,8 +80,17 @@ func Test_BuildisoNetinstallCmd(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name:    "nodns",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "buildiso", "--systems", "test", "--exclude-dns"}},
+			name: "nodns",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"buildiso",
+					"--systems",
+					"test",
+					"--exclude-dns",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -96,8 +105,17 @@ func Test_BuildisoNetinstallCmd(t *testing.T) {
 			// RunE invocation would fail outright with "flag accessed but
 			// not defined: exclude-systems" before the fix); it does not
 			// assert anything about the generated ISO's contents.
-			name:    "excludesystems",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "buildiso", "--profiles", "test", "--exclude-systems"}},
+			name: "excludesystems",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"buildiso",
+					"--profiles",
+					"test",
+					"--exclude-systems",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},

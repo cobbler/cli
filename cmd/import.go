@@ -15,8 +15,10 @@ func NewImportCmd() *cobra.Command {
 	importCmd := &cobra.Command{
 		Use:   "import",
 		Short: "Import operating system distributions",
-		Long: `Import operating system distributions into Cobbler. This could be a mounted ISO, network rsync mirror or a tree in the filesystem.
-See https://cobbler.readthedocs.io/en/latest/quickstart-guide.html#importing-your-first-distribution for more information.`,
+		Long: "Import operating system distributions into Cobbler. This could be a mounted ISO, network rsync " +
+			"mirror or a tree in the filesystem.\n" +
+			"See https://cobbler.readthedocs.io/en/latest/quickstart-guide.html#importing-your-first-distribution " +
+			"for more information.",
 
 		RunE: func(cmd *cobra.Command, args []string) error {
 			err := generateCobblerClient()
@@ -74,7 +76,7 @@ See https://cobbler.readthedocs.io/en/latest/quickstart-guide.html#importing-you
 			return nil
 		},
 	}
-	importCmd.Flags().String("arch", "", "the architechture of the OS")
+	importCmd.Flags().String("arch", "", "the architecture of the OS")
 	importCmd.Flags().String("autoinstall", "", "assign this autoinstall file")
 	importCmd.Flags().String("available-as", "", "do not mirror, the tree is here")
 	importCmd.Flags().String("breed", "", "the breed type, e.g. suse, redhat, ubuntu, etc")
