@@ -53,8 +53,19 @@ func Test_SystemAddCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "system", "add", "--name", "test-plain", "--profile", profile.Uid}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"system",
+					"add",
+					"--name",
+					"test-plain",
+					"--profile",
+					profile.Uid,
+				},
+			},
 			want:    "System test-plain created",
 			wantErr: false,
 		},
@@ -107,8 +118,19 @@ func Test_SystemCopyCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "system", "copy", "--name", "system-to-copy", "--newname", "copied-system"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"system",
+					"copy",
+					"--name",
+					"system-to-copy",
+					"--newname",
+					"copied-system",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -162,8 +184,19 @@ func Test_SystemEditCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "system", "edit", "--name", "test-system-edit", "--comment", "testcomment"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"system",
+					"edit",
+					"--name",
+					"test-system-edit",
+					"--comment",
+					"testcomment",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -374,7 +407,9 @@ func Test_SystemCopyCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "system", "copy", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "system", "copy", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -406,7 +441,18 @@ func Test_SystemEditCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "system", "edit", "--uid", uid, "--comment", "testcomment-uid"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"system",
+			"edit",
+			"--uid",
+			uid,
+			"--comment",
+			"testcomment-uid",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -567,7 +613,16 @@ func Test_SystemGetAutoinstallCmd_NotFound(t *testing.T) {
 	setupClient(t)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "system", "get-autoinstall", "--name", "does-not-exist-system"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"system",
+			"get-autoinstall",
+			"--name",
+			"does-not-exist-system",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -744,8 +799,18 @@ func Test_SystemEditCmd_VirtUEFI(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "system", "edit", "--name", "test-system-edit-virt-uefi", "--virt-uefi=true"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"system",
+					"edit",
+					"--name",
+					"test-system-edit-virt-uefi",
+					"--virt-uefi=true",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -800,8 +865,17 @@ func Test_SystemFindCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "system", "find", "--name", "test-system-find"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"system",
+					"find",
+					"--name",
+					"test-system-find",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -905,8 +979,17 @@ func Test_SystemRemoveCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "system", "remove", "--name", "test-system-remove"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"system",
+					"remove",
+					"--name",
+					"test-system-remove",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -981,8 +1064,19 @@ func Test_SystemRenameCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "system", "rename", "--name", "test-system-rename", "--newname", "test-system-renamed"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"system",
+					"rename",
+					"--name",
+					"test-system-rename",
+					"--newname",
+					"test-system-renamed",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -1042,8 +1136,17 @@ func Test_SystemReportCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "system", "report", "--name", "test-system-report"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"system",
+					"report",
+					"--name",
+					"test-system-report",
+				},
+			},
 			want:    ": test-system-report",
 			wantErr: false,
 		},
@@ -1105,7 +1208,9 @@ func Test_SystemRenameCmd_UID(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "system", "rename", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "system", "rename", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -1211,7 +1316,9 @@ func Test_SystemExportCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "system", "export", "--name", name, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "system", "export", "--name", name, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -1247,7 +1354,9 @@ func Test_SystemExportCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "system", "export", "--uid", uid, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "system", "export", "--uid", uid, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -1320,7 +1429,10 @@ func Test_UpdateSystemFromFlags_JSONFlags(t *testing.T) {
 		}
 		nested, ok := system.KernelOptions.Data["nested"].([]interface{})
 		if !ok || len(nested) != 2 {
-			t.Errorf("expected \"nested\" to carry a decoded 2-element list, got %v", system.KernelOptions.Data["nested"])
+			t.Errorf(
+				"expected \"nested\" to carry a decoded 2-element list, got %v",
+				system.KernelOptions.Data["nested"],
+			)
 		}
 	})
 
@@ -1340,14 +1452,20 @@ func Test_UpdateSystemFromFlags_JSONFlags(t *testing.T) {
 		}
 		nested, ok := system.KernelOptionsPost.Data["nested"].([]interface{})
 		if !ok || len(nested) != 2 {
-			t.Errorf("expected \"nested\" to carry a decoded 2-element list, got %v", system.KernelOptionsPost.Data["nested"])
+			t.Errorf(
+				"expected \"nested\" to carry a decoded 2-element list, got %v",
+				system.KernelOptionsPost.Data["nested"],
+			)
 		}
 	})
 
 	t.Run("template-files-json", func(t *testing.T) {
 		cmd := NewSystemEditCmd()
 		cobbler.FailOnError(t, cmd.Flags().Set("template-files", "motd=snippets/motd"))
-		cobbler.FailOnError(t, cmd.Flags().Set("template-files-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`))
+		cobbler.FailOnError(
+			t,
+			cmd.Flags().Set("template-files-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`),
+		)
 
 		system := cobbler.NewSystem()
 		cobbler.FailOnError(t, updateSystemFromFlags(cmd, &system))

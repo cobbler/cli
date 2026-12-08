@@ -94,7 +94,9 @@ func Test_SettingReportCmd_Name(t *testing.T) {
 	// Arrange
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "setting", "report", "--name", "scm_track_enabled"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "setting", "report", "--name", "scm_track_enabled"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)

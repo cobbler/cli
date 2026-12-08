@@ -545,10 +545,10 @@ func NewDistroListCmd() (*cobra.Command, error) {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "distros", distroNames)
-			return nil
+			return listItems(cmd, "distros", distroNames)
 		},
 	}
+	addFormatFlag(distroListCmd)
 	return distroListCmd, nil
 }
 
@@ -648,7 +648,8 @@ func NewDistroRenameCmd() (*cobra.Command, error) {
 	addStringSliceFlags(distroRenameCmd, distroStringSliceFlagMetadata)
 	addMapFlags(distroRenameCmd, distroMapFlagMetadata)
 	distroRenameCmd.Flags().String("newname", "", "the new distro name")
-	distroRenameCmd.Flags().Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
+	distroRenameCmd.Flags().
+		Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
 	addUIDFlag(distroRenameCmd, "distro")
 	return distroRenameCmd, nil
 }
@@ -778,7 +779,12 @@ func NewDistroExportCmd() *cobra.Command {
 		},
 	}
 	distroExportCmd.Flags().String("name", "", "the distro name")
-	distroExportCmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	distroExportCmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(distroExportCmd, "distro")
 	return distroExportCmd
 }

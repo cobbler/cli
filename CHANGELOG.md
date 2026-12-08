@@ -1,6 +1,21 @@
 # Changelog
 
-## v1.0.0 (unreleased)
+## v1.1.0
+
+### Added
+
+- `--format plain|json|yaml` flag for `cobbler list` and all `<item> list` commands. `plain` is the default and keeps
+  the existing output.
+- `--server-url`, `--server-username`, `--server-password` and `--server-password-file` global flags to configure
+  the server connection. They take precedence over environment variables and the YAML configuration file, which keep
+  working unchanged.
+
+### Fixed
+
+- `cobbler list` now also lists distro groups, profile groups, system groups, templates and interfaces (grouped by
+  system), matching the per-item `list` commands.
+
+## v1.0.0
 
 First release against the Cobbler 4.0.0 backend and cobblerclient `v1.x`.
 Clean break — talks only to Cobbler 4.0.0+. For 3.3.x servers, stay on the

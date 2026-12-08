@@ -238,10 +238,10 @@ func newDistroGroupListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "distro_groups", names)
-			return nil
+			return listItems(cmd, "distro_groups", names)
 		},
 	}
+	addFormatFlag(cmd)
 	return cmd
 }
 
@@ -346,7 +346,12 @@ func newDistroGroupExportCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().String("name", "", "the distro group name")
-	cmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	cmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(cmd, "distro group")
 	return cmd
 }

@@ -51,8 +51,19 @@ func Test_ProfileAddCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "profile", "add", "--name", "test-plain", "--distro", distro.Uid}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"profile",
+					"add",
+					"--name",
+					"test-plain",
+					"--distro",
+					distro.Uid,
+				},
+			},
 			want:    "Profile test-plain created",
 			wantErr: false,
 		},
@@ -105,8 +116,19 @@ func Test_ProfileCopyCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "profile", "copy", "--name", "profile-to-copy", "--newname", "copied-profile"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"profile",
+					"copy",
+					"--name",
+					"profile-to-copy",
+					"--newname",
+					"copied-profile",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -160,8 +182,19 @@ func Test_ProfileEditCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "profile", "edit", "--name", "test-profile-edit", "--comment", "testcomment"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"profile",
+					"edit",
+					"--name",
+					"test-profile-edit",
+					"--comment",
+					"testcomment",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -216,8 +249,18 @@ func Test_ProfileEditCmd_VirtUEFI(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "profile", "edit", "--name", "test-profile-edit-virt-uefi", "--virt-uefi=true"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"profile",
+					"edit",
+					"--name",
+					"test-profile-edit-virt-uefi",
+					"--virt-uefi=true",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -348,7 +391,10 @@ func Test_UpdateProfileFromFlags_VirtFileSize(t *testing.T) {
 		t.Fatal("profile.Virt.FileSize should not be marked inherited after --virt-file-size=10")
 	}
 	if profile.Virt.FileSize.Data != 10 {
-		t.Fatalf("profile.Virt.FileSize.Data should be 10 after --virt-file-size=10, got %f", profile.Virt.FileSize.Data)
+		t.Fatalf(
+			"profile.Virt.FileSize.Data should be 10 after --virt-file-size=10, got %f",
+			profile.Virt.FileSize.Data,
+		)
 	}
 }
 
@@ -373,7 +419,9 @@ func Test_ProfileCopyCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "profile", "copy", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "profile", "copy", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -405,7 +453,18 @@ func Test_ProfileEditCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "profile", "edit", "--uid", uid, "--comment", "testcomment-uid"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"profile",
+			"edit",
+			"--uid",
+			uid,
+			"--comment",
+			"testcomment-uid",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -498,7 +557,9 @@ func Test_ProfileGetAutoinstallCmd(t *testing.T) {
 	setupClient(t)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "profile", "get-autoinstall", "--name", "Ubuntu-20.04-x86_64"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "profile", "get-autoinstall", "--name", "Ubuntu-20.04-x86_64"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -550,7 +611,16 @@ func Test_ProfileGetAutoinstallCmd_NotFound(t *testing.T) {
 	setupClient(t)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "profile", "get-autoinstall", "--name", "does-not-exist-profile"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"profile",
+			"get-autoinstall",
+			"--name",
+			"does-not-exist-profile",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -574,8 +644,17 @@ func Test_ProfileFindCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "profile", "find", "--name", "test-profile-find"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"profile",
+					"find",
+					"--name",
+					"test-profile-find",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -679,8 +758,17 @@ func Test_ProfileRemoveCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "profile", "remove", "--name", "test-profile-remove"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"profile",
+					"remove",
+					"--name",
+					"test-profile-remove",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -755,8 +843,19 @@ func Test_ProfileRenameCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "profile", "rename", "--name", "test-profile-rename", "--newname", "test-profile-renamed"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"profile",
+					"rename",
+					"--name",
+					"test-profile-rename",
+					"--newname",
+					"test-profile-renamed",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -816,8 +915,17 @@ func Test_ProfileReportCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "profile", "report", "--name", "test-profile-report"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"profile",
+					"report",
+					"--name",
+					"test-profile-report",
+				},
+			},
 			want:    ": test-profile-report",
 			wantErr: false,
 		},
@@ -879,7 +987,9 @@ func Test_ProfileRenameCmd_UID(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "profile", "rename", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "profile", "rename", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -985,7 +1095,9 @@ func Test_ProfileExportCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "profile", "export", "--name", name, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "profile", "export", "--name", name, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -1021,7 +1133,9 @@ func Test_ProfileExportCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "profile", "export", "--uid", uid, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "profile", "export", "--uid", uid, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -1094,7 +1208,10 @@ func Test_UpdateProfileFromFlags_JSONFlags(t *testing.T) {
 		}
 		nested, ok := profile.KernelOptions.Data["nested"].([]interface{})
 		if !ok || len(nested) != 2 {
-			t.Errorf("expected \"nested\" to carry a decoded 2-element list, got %v", profile.KernelOptions.Data["nested"])
+			t.Errorf(
+				"expected \"nested\" to carry a decoded 2-element list, got %v",
+				profile.KernelOptions.Data["nested"],
+			)
 		}
 	})
 
@@ -1114,14 +1231,20 @@ func Test_UpdateProfileFromFlags_JSONFlags(t *testing.T) {
 		}
 		nested, ok := profile.KernelOptionsPost.Data["nested"].([]interface{})
 		if !ok || len(nested) != 2 {
-			t.Errorf("expected \"nested\" to carry a decoded 2-element list, got %v", profile.KernelOptionsPost.Data["nested"])
+			t.Errorf(
+				"expected \"nested\" to carry a decoded 2-element list, got %v",
+				profile.KernelOptionsPost.Data["nested"],
+			)
 		}
 	})
 
 	t.Run("template-files-json", func(t *testing.T) {
 		cmd := NewProfileEditCmd()
 		cobbler.FailOnError(t, cmd.Flags().Set("template-files", "motd=snippets/motd"))
-		cobbler.FailOnError(t, cmd.Flags().Set("template-files-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`))
+		cobbler.FailOnError(
+			t,
+			cmd.Flags().Set("template-files-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`),
+		)
 
 		profile := cobbler.NewProfile()
 		cobbler.FailOnError(t, updateProfileFromFlags(cmd, &profile))

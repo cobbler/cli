@@ -112,7 +112,8 @@ func NewSettingEditCmd() *cobra.Command {
 	settingEditCmd := &cobra.Command{
 		Use:   "edit",
 		Short: "edit settings",
-		Long:  `Edits a setting. The value is parsed into the same type the existing setting has, so --value=42 sends an int when the server-side type is int.`,
+		Long: "Edits a setting. The value is parsed into the same type the existing setting has, so --value=42 " +
+			"sends an int when the server-side type is int.",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if err := generateCobblerClient(); err != nil {
 				return err
@@ -234,6 +235,11 @@ func NewSettingExportCmd() *cobra.Command {
 			return nil
 		},
 	}
-	cmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	cmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	return cmd
 }

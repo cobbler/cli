@@ -35,8 +35,10 @@ func Test_MenuAddCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "menu", "add", "--name", "test-plain"}},
+			name: "plain",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "menu", "add", "--name", "test-plain"},
+			},
 			want:    "Menu test-plain created",
 			wantErr: false,
 		},
@@ -89,8 +91,19 @@ func Test_MenuCopyCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "menu", "copy", "--name", "menu-to-copy", "--newname", "copied-menu"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"menu",
+					"copy",
+					"--name",
+					"menu-to-copy",
+					"--newname",
+					"copied-menu",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -144,8 +157,19 @@ func Test_MenuEditCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "menu", "edit", "--name", "test-menu-edit", "--comment", "testcomment"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"menu",
+					"edit",
+					"--name",
+					"test-menu-edit",
+					"--comment",
+					"testcomment",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -249,8 +273,10 @@ func Test_MenuFindCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "menu", "find", "--name", "test-menu-find"}},
+			name: "plain",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "menu", "find", "--name", "test-menu-find"},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -354,8 +380,17 @@ func Test_MenuRemoveCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "menu", "remove", "--name", "test-menu-remove"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"menu",
+					"remove",
+					"--name",
+					"test-menu-remove",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -402,8 +437,19 @@ func Test_MenuRenameCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "menu", "rename", "--name", "test-menu-rename", "--newname", "test-menu-renamed"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"menu",
+					"rename",
+					"--name",
+					"test-menu-rename",
+					"--newname",
+					"test-menu-renamed",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -473,7 +519,9 @@ func Test_MenuCopyCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "menu", "copy", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "menu", "copy", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -505,7 +553,9 @@ func Test_MenuEditCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "menu", "edit", "--uid", uid, "--comment", "testcomment-uid"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "menu", "edit", "--uid", uid, "--comment", "testcomment-uid"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -567,7 +617,9 @@ func Test_MenuRenameCmd_UID(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "menu", "rename", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "menu", "rename", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -601,8 +653,17 @@ func Test_MenuReportCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "menu", "report", "--name", "test-menu-report"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"menu",
+					"report",
+					"--name",
+					"test-menu-report",
+				},
+			},
 			want:    ": test-menu-report",
 			wantErr: false,
 		},
@@ -731,7 +792,9 @@ func Test_MenuExportCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "menu", "export", "--name", name, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "menu", "export", "--name", name, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -766,7 +829,9 @@ func Test_MenuExportCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "menu", "export", "--uid", uid, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "menu", "export", "--uid", uid, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)

@@ -1,5 +1,7 @@
 # Cobbler CLI configuration file
 # copy to $HOME/.cobbler.yaml
+# Every setting can be overridden by an environment variable (e.g. SERVER_URL) or the
+# --server-url, --server-username and --server-password(-file) flags.
 
 # Cobbler server URL
 server_url: "http://127.0.0.1/cobbler_api"

@@ -22,8 +22,10 @@ make test              # runs testing/start.sh then `go test -v -coverprofile=co
 make clean             # go clean, remove binary and generated completions
 ```
 
-Linting is `golangci-lint` (v2.9.0, run via `golangci-lint run` — no repo-local `.golangci.yml`, defaults from CI at
-`.github/workflows/lint.yml`). Docs (`docs/`) are linted separately with `rstcheck` and `doc8`.
+Linting is `golangci-lint` (v2, run via `golangci-lint run`, configured in `.golangci.yml`; CI version is pinned in
+`.github/workflows/lint.yml`). The `golines` formatter enforces a maximum line length of 120 characters in Go code
+(tabs count as 4); apply it with `golangci-lint fmt`. It can't split string literals, so break long ones with `+`
+concatenation. Docs (`docs/`) are linted separately with `rstcheck` and `doc8`.
 
 ### Tests are integration tests against a real Cobbler server
 

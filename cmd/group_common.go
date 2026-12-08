@@ -31,7 +31,9 @@ func addGroupFlagSet(cmd *cobra.Command) {
 
 // extractGroupFlags reads the --items / --comment / --parent flags off cmd and
 // returns the values. The bools indicate whether the user explicitly set that flag.
-func extractGroupFlags(cmd *cobra.Command) (comment string, commentSet bool, items []string, itemsSet bool, parent string, parentSet bool, err error) {
+func extractGroupFlags(
+	cmd *cobra.Command,
+) (comment string, commentSet bool, items []string, itemsSet bool, parent string, parentSet bool, err error) {
 	cmd.Flags().Visit(func(flag *pflag.Flag) {
 		if err != nil {
 			return

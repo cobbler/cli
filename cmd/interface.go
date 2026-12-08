@@ -394,6 +394,41 @@ func NewInterfaceFindCommand() *cobra.Command {
 	return cmd
 }
 
+// interfaceNamesBySystem returns the names of all network interfaces grouped by the name of their parent system.
+// The interface names of each system are sorted.
+func interfaceNamesBySystem() (map[string][]string, error) {
+	interfaces, err := Client.GetNetworkInterfaces()
+	if err != nil {
+		return nil, err
+	}
+	// iface.SystemName is never populated here: cobbler/items/network_interface.py's
+	// system_name is a derived read-only property (computed on access from system_uid),
+	// not a backed attribute, so BaseItem.to_dict() never includes it in the unresolved
+	// get_network_interfaces response - confirmed via a raw XML-RPC call in every
+	// flattened/resolved combination. Resolve each interface's real parent system name
+	// client-side via system_uid instead, which is always present.
+	systems, err := Client.GetSystems()
+	if err != nil {
+		return nil, err
+	}
+	systemNameByUid := make(map[string]string, len(systems))
+	for _, system := range systems {
+		systemNameByUid[system.Uid] = system.Name
+	}
+	grouped := make(map[string][]string)
+	for _, iface := range interfaces {
+		systemName, ok := systemNameByUid[iface.SystemUid]
+		if !ok {
+			systemName = iface.SystemUid
+		}
+		grouped[systemName] = append(grouped[systemName], iface.Name)
+	}
+	for _, ifaceNames := range grouped {
+		sort.Strings(ifaceNames)
+	}
+	return grouped, nil
+}
+
 func NewInterfaceListCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "list",
@@ -402,48 +437,22 @@ func NewInterfaceListCommand() *cobra.Command {
 			if err := generateCobblerClient(); err != nil {
 				return err
 			}
-			interfaces, err := Client.GetNetworkInterfaces()
+			format, err := getListFormat(cmd)
 			if err != nil {
 				return err
 			}
-			// iface.SystemName is never populated here: cobbler/items/network_interface.py's
-			// system_name is a derived read-only property (computed on access from system_uid),
-			// not a backed attribute, so BaseItem.to_dict() never includes it in the unresolved
-			// get_network_interfaces response - confirmed via a raw XML-RPC call in every
-			// flattened/resolved combination. Resolve each interface's real parent system name
-			// client-side via system_uid instead, which is always present.
-			systems, err := Client.GetSystems()
+			grouped, err := interfaceNamesBySystem()
 			if err != nil {
 				return err
 			}
-			systemNameByUid := make(map[string]string, len(systems))
-			for _, system := range systems {
-				systemNameByUid[system.Uid] = system.Name
+			if format != formatPlain {
+				return writeStructured(cmd, format, grouped)
 			}
-			grouped := make(map[string][]string)
-			for _, iface := range interfaces {
-				systemName, ok := systemNameByUid[iface.SystemUid]
-				if !ok {
-					systemName = iface.SystemUid
-				}
-				grouped[systemName] = append(grouped[systemName], iface.Name)
-			}
-			systemNames := make([]string, 0, len(grouped))
-			for systemName := range grouped {
-				systemNames = append(systemNames, systemName)
-			}
-			sort.Strings(systemNames)
-			for _, systemName := range systemNames {
-				ifaceNames := grouped[systemName]
-				sort.Strings(ifaceNames)
-				_, _ = fmt.Fprintf(cmd.OutOrStdout(), "%s:\n", systemName)
-				for _, n := range ifaceNames {
-					_, _ = fmt.Fprintf(cmd.OutOrStdout(), "    %s\n", n)
-				}
-			}
+			listInterfaces(cmd, "", grouped)
 			return nil
 		},
 	}
+	addFormatFlag(cmd)
 	return cmd
 }
 
@@ -502,7 +511,11 @@ func NewInterfaceReportCommand() *cobra.Command {
 				resolvedUID, err := resolveUID(&Client, "network_interface", name, uid)
 				if err != nil {
 					if errors.Is(err, errItemAmbiguous) {
-						return fmt.Errorf("multiple interfaces named %q exist across different systems; pass --system-name to disambiguate (or --uid)", name)
+						return fmt.Errorf(
+							"multiple interfaces named %q exist across different systems; pass --system-name to "+
+								"disambiguate (or --uid)",
+							name,
+						)
 					}
 					return err
 				}
@@ -536,7 +549,9 @@ func NewInterfaceReportCommand() *cobra.Command {
 		},
 	}
 	cmd.Flags().String("name", "", "the network interface name")
-	cmd.Flags().String("system-name", "", "filter by parent system name; disambiguates --name when the same interface name exists on multiple systems")
+	cmd.Flags().
+		String("system-name", "", "filter by parent system name; disambiguates --name when the same interface "+
+			"name exists on multiple systems")
 	addUIDFlag(cmd, "network interface")
 	return cmd
 }
@@ -624,7 +639,12 @@ func NewInterfaceExportCmd() *cobra.Command {
 	}
 	cmd.Flags().String("name", "", "the network interface name")
 	cmd.Flags().String("system-name", "", "filter by parent system name")
-	cmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	cmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(cmd, "network interface")
 	return cmd
 }

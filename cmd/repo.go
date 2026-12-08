@@ -426,10 +426,10 @@ func NewRepoListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "repos", repoNames)
-			return nil
+			return listItems(cmd, "repos", repoNames)
 		},
 	}
+	addFormatFlag(repoListCmd)
 	return repoListCmd
 }
 
@@ -644,7 +644,12 @@ func NewRepoExportCmd() *cobra.Command {
 		},
 	}
 	repoExportCmd.Flags().String("name", "", "the repository name")
-	repoExportCmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	repoExportCmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(repoExportCmd, "repo")
 	return repoExportCmd
 }

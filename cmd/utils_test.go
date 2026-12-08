@@ -145,7 +145,10 @@ func Test_mergeJSONStringMapFlag(t *testing.T) {
 	t.Run("flag set merges and overrides", func(t *testing.T) {
 		cmd := &cobra.Command{}
 		cmd.Flags().String("extra-json", "", "")
-		cobbler.FailOnError(t, cmd.Flags().Set("extra-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`))
+		cobbler.FailOnError(
+			t,
+			cmd.Flags().Set("extra-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`),
+		)
 		base := map[string]string{"motd": "snippets/motd"}
 
 		cobbler.FailOnError(t, mergeJSONStringMapFlag(cmd, "extra-json", base))

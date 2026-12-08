@@ -21,26 +21,34 @@ func Test_AclSetupCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "adduser",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "aclsetup", "--adduser", "cobbler"}},
+			name: "adduser",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "aclsetup", "--adduser", "cobbler"},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
 		{
-			name:    "addgroup",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "aclsetup", "--addgroup", "cobbler"}},
+			name: "addgroup",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "aclsetup", "--addgroup", "cobbler"},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
 		{
-			name:    "removeuser",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "aclsetup", "--removeuser", "cobbler"}},
+			name: "removeuser",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "aclsetup", "--removeuser", "cobbler"},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
 		{
-			name:    "removegroup",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "aclsetup", "--removegroup", "cobbler"}},
+			name: "removegroup",
+			args: args{
+				command: []string{"--config", "../testing/.cobbler.yaml", "aclsetup", "--removegroup", "cobbler"},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},

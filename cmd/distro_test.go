@@ -37,8 +37,21 @@ func Test_DistroAddCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "distro", "add", "--name", "test-plain", "--kernel", "/extracted_iso_image/install/vmlinuz", "--initrd", "/extracted_iso_image/install/initrd.gz"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"distro",
+					"add",
+					"--name",
+					"test-plain",
+					"--kernel",
+					"/extracted_iso_image/install/vmlinuz",
+					"--initrd",
+					"/extracted_iso_image/install/initrd.gz",
+				},
+			},
 			want:    "Distro test-plain created",
 			wantErr: false,
 		},
@@ -166,8 +179,19 @@ func Test_DistroCopyCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "distro", "copy", "--name", "distro-to-copy", "--newname", "copied-distro"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"distro",
+					"copy",
+					"--name",
+					"distro-to-copy",
+					"--newname",
+					"copied-distro",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -221,8 +245,19 @@ func Test_DistroEditCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "distro", "edit", "--name", "test-distro-edit", "--comment", "testcomment"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"distro",
+					"edit",
+					"--name",
+					"test-distro-edit",
+					"--comment",
+					"testcomment",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -287,7 +322,9 @@ func Test_DistroCopyCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro", "copy", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "distro", "copy", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -319,7 +356,18 @@ func Test_DistroEditCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro", "edit", "--uid", uid, "--comment", "testcomment-uid"})
+	rootCmd.SetArgs(
+		[]string{
+			"--config",
+			"../testing/.cobbler.yaml",
+			"distro",
+			"edit",
+			"--uid",
+			uid,
+			"--comment",
+			"testcomment-uid",
+		},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -350,8 +398,19 @@ func Test_DistroEditCmd_SourceTreePath(t *testing.T) {
 		{
 			// The path must be an absolute path that exists on the server; /extracted_iso_image
 			// is bind-mounted into the test Cobbler container by testing/compose.yml.
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "distro", "edit", "--name", "test-distro-edit-source-tree-path", "--source-tree-path", "/extracted_iso_image"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"distro",
+					"edit",
+					"--name",
+					"test-distro-edit-source-tree-path",
+					"--source-tree-path",
+					"/extracted_iso_image",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -406,8 +465,17 @@ func Test_DistroFindCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "distro", "find", "--name", "test-distro-find"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"distro",
+					"find",
+					"--name",
+					"test-distro-find",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -511,8 +579,17 @@ func Test_DistroRemoveCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "distro", "remove", "--name", "test-distro-remove"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"distro",
+					"remove",
+					"--name",
+					"test-distro-remove",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -600,7 +677,9 @@ func Test_DistroRenameCmd_UID(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro", "rename", "--uid", uid, "--newname", newName})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "distro", "rename", "--uid", uid, "--newname", newName},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -634,8 +713,19 @@ func Test_DistroRenameCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "distro", "rename", "--name", "test-distro-rename", "--newname", "test-distro-renamed"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"distro",
+					"rename",
+					"--name",
+					"test-distro-rename",
+					"--newname",
+					"test-distro-renamed",
+				},
+			},
 			want:    "Event ID:",
 			wantErr: false,
 		},
@@ -695,8 +785,17 @@ func Test_DistroReportCmd(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "plain",
-			args:    args{command: []string{"--config", "../testing/.cobbler.yaml", "distro", "report", "--name", "test-distro-report"}},
+			name: "plain",
+			args: args{
+				command: []string{
+					"--config",
+					"../testing/.cobbler.yaml",
+					"distro",
+					"report",
+					"--name",
+					"test-distro-report",
+				},
+			},
 			want:    ": test-distro-report",
 			wantErr: false,
 		},
@@ -870,7 +969,9 @@ func Test_DistroExportCmd(t *testing.T) {
 	})
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro", "export", "--name", name, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "distro", "export", "--name", name, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -906,7 +1007,9 @@ func Test_DistroExportCmd_UID(t *testing.T) {
 	cobbler.FailOnError(t, err)
 	cobra.OnInitialize(initConfig, setupLogger)
 	rootCmd := NewRootCmd()
-	rootCmd.SetArgs([]string{"--config", "../testing/.cobbler.yaml", "distro", "export", "--uid", uid, "--format", "json"})
+	rootCmd.SetArgs(
+		[]string{"--config", "../testing/.cobbler.yaml", "distro", "export", "--uid", uid, "--format", "json"},
+	)
 	stdout := bytes.NewBufferString("")
 	stderr := bytes.NewBufferString("")
 	rootCmd.SetOut(stdout)
@@ -983,7 +1086,10 @@ func Test_UpdateDistroFromFlags_JSONFlags(t *testing.T) {
 		}
 		nested, ok := distro.KernelOptions.Data["nested"].([]interface{})
 		if !ok || len(nested) != 2 {
-			t.Errorf("expected \"nested\" to carry a decoded 2-element list, got %v", distro.KernelOptions.Data["nested"])
+			t.Errorf(
+				"expected \"nested\" to carry a decoded 2-element list, got %v",
+				distro.KernelOptions.Data["nested"],
+			)
 		}
 	})
 
@@ -1004,7 +1110,10 @@ func Test_UpdateDistroFromFlags_JSONFlags(t *testing.T) {
 		}
 		nested, ok := distro.KernelOptionsPost.Data["nested"].([]interface{})
 		if !ok || len(nested) != 2 {
-			t.Errorf("expected \"nested\" to carry a decoded 2-element list, got %v", distro.KernelOptionsPost.Data["nested"])
+			t.Errorf(
+				"expected \"nested\" to carry a decoded 2-element list, got %v",
+				distro.KernelOptionsPost.Data["nested"],
+			)
 		}
 	})
 
@@ -1012,7 +1121,10 @@ func Test_UpdateDistroFromFlags_JSONFlags(t *testing.T) {
 		cmd, err := NewDistroEditCmd()
 		cobbler.FailOnError(t, err)
 		cobbler.FailOnError(t, cmd.Flags().Set("template-files", "motd=snippets/motd"))
-		cobbler.FailOnError(t, cmd.Flags().Set("template-files-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`))
+		cobbler.FailOnError(
+			t,
+			cmd.Flags().Set("template-files-json", `{"motd": "snippets/motd-v2", "banner": "snippets/banner"}`),
+		)
 
 		distro := cobbler.NewDistro()
 		cobbler.FailOnError(t, updateDistroFromFlags(cmd, &distro))

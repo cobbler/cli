@@ -785,10 +785,10 @@ func NewSystemListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "systems", systemNames)
-			return nil
+			return listItems(cmd, "systems", systemNames)
 		},
 	}
+	addFormatFlag(systemListCmd)
 	return systemListCmd
 }
 
@@ -1023,7 +1023,8 @@ func NewSystemRenameCmd() *cobra.Command {
 	addMapFlags(systemRenameCmd, systemMapFlagMetadata)
 	// Network interface flags
 	addStringFlags(systemRenameCmd, copyRenameStringFlagMetadata)
-	systemRenameCmd.Flags().Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
+	systemRenameCmd.Flags().
+		Bool("in-place", false, "edit items in kopts or autoinstall without clearing the other items")
 	addUIDFlag(systemRenameCmd, "system")
 	return systemRenameCmd
 }
@@ -1153,7 +1154,12 @@ func NewSystemExportCmd() *cobra.Command {
 		},
 	}
 	systemExportCmd.Flags().String("name", "", "the system name")
-	systemExportCmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	systemExportCmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(systemExportCmd, "system")
 	return systemExportCmd
 }

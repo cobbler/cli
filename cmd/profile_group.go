@@ -238,10 +238,10 @@ func newProfileGroupListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			listItems(cmd, "profile_groups", names)
-			return nil
+			return listItems(cmd, "profile_groups", names)
 		},
 	}
+	addFormatFlag(cmd)
 	return cmd
 }
 
@@ -346,7 +346,12 @@ func newProfileGroupExportCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().String("name", "", "the profile group name")
-	cmd.Flags().String(exportStringMetadata["format"].Name, exportStringMetadata["format"].DefaultValue, exportStringMetadata["format"].Usage)
+	cmd.Flags().
+		String(
+			exportStringMetadata["format"].Name,
+			exportStringMetadata["format"].DefaultValue,
+			exportStringMetadata["format"].Usage,
+		)
 	addUIDFlag(cmd, "profile group")
 	return cmd
 }
