@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0
+
+### Fixed
+
+- `cobbler list` now also lists distro groups, profile groups, system groups, templates and interfaces (grouped by
+  system), matching the per-item `list` commands.
+
 ## v1.0.0
 
 First release against the Cobbler 4.0.0 backend and cobblerclient `v1.x`.

@@ -49,16 +49,65 @@ Identical to 'cobbler report'`,
 			if err != nil {
 				return err
 			}
+			templateNames, err := Client.ListTemplateNames()
+			if err != nil {
+				return err
+			}
+			distroGroupNames, err := Client.ListDistroGroupNames()
+			if err != nil {
+				return err
+			}
+			profileGroupNames, err := Client.ListProfileGroupNames()
+			if err != nil {
+				return err
+			}
+			systemGroupNames, err := Client.ListSystemGroupNames()
+			if err != nil {
+				return err
+			}
+			interfacesBySystem, err := interfaceNamesBySystem()
+			if err != nil {
+				return err
+			}
 			listItems(cmd, "distros", distroNames)
 			listItems(cmd, "profiles", profileNames)
 			listItems(cmd, "systems", systemNames)
 			listItems(cmd, "repos", repoNames)
 			listItems(cmd, "images", imageNames)
 			listItems(cmd, "menus", menuNames)
+			listItems(cmd, "templates", templateNames)
+			listItems(cmd, "distro_groups", distroGroupNames)
+			listItems(cmd, "profile_groups", profileGroupNames)
+			listItems(cmd, "system_groups", systemGroupNames)
+			listInterfaces(cmd, "interfaces", interfacesBySystem)
 			return nil
 		},
 	}
 	return listCmd
+}
+
+// listInterfaces prints interface names grouped by system. A non-empty heading is printed first and the groups
+// are indented below it, which is how the global list command embeds the interfaces.
+func listInterfaces(cmd *cobra.Command, heading string, grouped map[string][]string) {
+	indent := ""
+	if heading != "" {
+		_, _ = fmt.Fprintf(cmd.OutOrStdout(), "%s:\n", heading)
+		indent = "   "
+	}
+	systemNames := make([]string, 0, len(grouped))
+	for systemName := range grouped {
+		systemNames = append(systemNames, systemName)
+	}
+	sort.Strings(systemNames)
+	for _, systemName := range systemNames {
+		_, _ = fmt.Fprintf(cmd.OutOrStdout(), "%s%s:\n", indent, systemName)
+		for _, n := range grouped[systemName] {
+			_, _ = fmt.Fprintf(cmd.OutOrStdout(), "%s    %s\n", indent, n)
+		}
+	}
+	if heading != "" {
+		_, _ = fmt.Fprintln(cmd.OutOrStdout(), "")
+	}
 }
 
 func listItems(cmd *cobra.Command, what string, items []string) {

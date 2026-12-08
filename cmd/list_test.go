@@ -31,8 +31,13 @@ func Test_ListCmd(t *testing.T) {
 		t.Fatal(err)
 	}
 	stdoutString := string(stdoutBytes)
-	if !strings.Contains(stdoutString, "distros:") || !strings.Contains(stdoutString, "profiles") {
-		fmt.Println(stdoutString)
-		t.Fatal("no heading for distros and profiles present")
+	for _, heading := range []string{
+		"distros:", "profiles:", "systems:", "repos:", "images:", "menus:", "templates:",
+		"distro_groups:", "profile_groups:", "system_groups:", "interfaces:",
+	} {
+		if !strings.Contains(stdoutString, heading) {
+			fmt.Println(stdoutString)
+			t.Fatalf("no heading for %s present", heading)
+		}
 	}
 }
