@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.0 (unreleased)
+## v1.0.0
 
 First release against the Cobbler 4.0.0 backend and cobblerclient `v1.x`.
 Clean break — talks only to Cobbler 4.0.0+. For 3.3.x servers, stay on the
