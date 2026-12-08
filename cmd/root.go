@@ -23,6 +23,25 @@ var Client cobbler.Client
 var conf cobbler.ClientConfig
 var httpClient = &http.Client{}
 var verbose bool
+var serverPasswordFile string
+
+// connectionFlagKeys maps the connection flags that are backed by viper to their config key.
+var connectionFlagKeys = map[string]string{
+	"server-url":      "server_url",
+	"server-username": "server_username",
+	"server-password": "server_password",
+}
+
+// globalFlagNames are the root persistent flags. They configure the CLI itself and must never be
+// treated as item attributes or search criteria.
+var globalFlagNames = map[string]bool{
+	"config":               true,
+	"verbose":              true,
+	"server-url":           true,
+	"server-username":      true,
+	"server-password":      true,
+	"server-password-file": true,
+}
 
 // NewRootCmd builds a new command that represents the base action when called without any subcommands
 func NewRootCmd() *cobra.Command {
@@ -39,6 +58,20 @@ func NewRootCmd() *cobra.Command {
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.cobbler.yaml)")
 	rootCmd.PersistentFlags().
 		BoolVar(&verbose, "verbose", false, "Whether or not to print debug messages from the CLI.")
+	// Connection settings. The flags default to empty; the real defaults live in initConfig so that a flag only
+	// wins when the user explicitly sets it (config file < env < flag).
+	rootCmd.PersistentFlags().String("server-url", "",
+		"Cobbler server URL (default is http://127.0.0.1/cobbler_api)")
+	rootCmd.PersistentFlags().String("server-username", "",
+		"Cobbler server username (default is cobbler)")
+	rootCmd.PersistentFlags().String("server-password", "",
+		"Cobbler server password. Visible in the process list, prefer --server-password-file")
+	rootCmd.PersistentFlags().StringVar(&serverPasswordFile, "server-password-file", "",
+		"Read the Cobbler server password from this file")
+	rootCmd.MarkFlagsMutuallyExclusive("server-password", "server-password-file")
+	for flagName, key := range connectionFlagKeys {
+		cobra.CheckErr(viper.BindPFlag(key, rootCmd.PersistentFlags().Lookup(flagName)))
+	}
 
 	// Add sub commands
 	rootCmd.AddCommand(NewAclSetupCmd())
@@ -147,10 +180,17 @@ func initConfig() {
 // basic connection to the Cobbler server
 func generateCobblerClient() error {
 
-	// the configuration is done in .cobbler.yaml
+	// the configuration is done via flags, environment variables or .cobbler.yaml
 	conf.URL = viper.GetString("server_url")
 	conf.Username = viper.GetString("server_username")
 	conf.Password = viper.GetString("server_password")
+	if serverPasswordFile != "" {
+		password, err := readPasswordFile(serverPasswordFile)
+		if err != nil {
+			return err
+		}
+		conf.Password = password
+	}
 
 	Client = cobbler.NewClient(httpClient, conf)
 	login, err := Client.Login()
@@ -159,6 +199,27 @@ func generateCobblerClient() error {
 		return fmt.Errorf("failed to login")
 	}
 	return err
+}
+
+// readPasswordFile returns the password stored in path with one trailing newline removed. It warns on stderr when
+// the file is accessible by group or others, but still uses it.
+func readPasswordFile(path string) (string, error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return "", fmt.Errorf("cannot read password file: %w", err)
+	}
+	if info.Mode().Perm()&0o077 != 0 {
+		slog.Warn("password file is accessible by group or others", "path", path, "mode", info.Mode().Perm())
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return "", fmt.Errorf("cannot read password file: %w", err)
+	}
+	password := strings.TrimSuffix(strings.TrimSuffix(string(data), "\n"), "\r")
+	if password == "" {
+		return "", fmt.Errorf("password file %q is empty", path)
+	}
+	return password, nil
 }
 
 // withTransaction wraps fn, which must perform the mutating new_*/modify_*/

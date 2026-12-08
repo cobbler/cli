@@ -261,8 +261,11 @@ func FindItemNames(cmd *cobra.Command, args []string, what string) error {
 	itemsPerPage, _ := cmd.Flags().GetInt("items-per-page")
 	criteria := make(map[string]interface{})
 	cmd.Flags().Visit(func(flag *pflag.Flag) {
+		if globalFlagNames[flag.Name] {
+			return
+		}
 		switch flag.Name {
-		case "config", "page", "items-per-page":
+		case "page", "items-per-page":
 			return
 		}
 		key := strings.ReplaceAll(flag.Name, "-", "_")

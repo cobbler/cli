@@ -6,6 +6,9 @@
 
 - `--format plain|json|yaml` flag for `cobbler list` and all `<item> list` commands. `plain` is the default and keeps
   the existing output.
+- `--server-url`, `--server-username`, `--server-password` and `--server-password-file` global flags to configure
+  the server connection. They take precedence over environment variables and the YAML configuration file, which keep
+  working unchanged.
 
 ### Fixed
 
